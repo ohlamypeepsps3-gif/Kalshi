@@ -1,0 +1,20 @@
+# Rust 1.75+
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Build
+cargo build --release
+
+# === KALSHI CREDENTIALS ===
+KALSHI_API_KEY_ID=your_kalshi_api_key_id
+KALSHI_PRIVATE_KEY_PATH=/path/to/kalshi_private_key.pem
+
+
+# === SYSTEM CONFIGURATION ===
+DRY_RUN=1
+RUST_LOG=info
+
+# Dry run (paper trading)
+dotenvx run -- cargo run --release
+
+# Live execution
+DRY_RUN=0 dotenvx run -- cargo run --release
